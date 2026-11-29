@@ -44,7 +44,7 @@ On any page that is not a NanoKVM console the extension shows nothing and does n
 
 ## Privacy
 
-NanoKVM Capture does not collect, transmit or store anything. Screenshots and recordings are created in your browser and saved as ordinary downloads. The full text is in the [privacy policy](docs/PRIVACY_POLICY.md); the answers given to the Chrome Web Store are in [docs/STORE_LISTING.md](docs/STORE_LISTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+NanoKVM Capture does not collect, transmit or store anything. Screenshots and recordings are created in your browser and saved as ordinary downloads. The full text is in the [privacy policy](docs/PRIVACY_POLICY.md); a description of what the extension does and why it needs its permissions, in the shape of the Chrome Web Store form, is in [docs/STORE_LISTING.md](docs/STORE_LISTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Development
 

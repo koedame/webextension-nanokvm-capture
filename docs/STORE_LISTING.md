@@ -1,6 +1,6 @@
-# Chrome Web Store listing answers for NanoKVM Capture
+# Store listing notes for NanoKVM Capture
 
-A copy of the answers submitted in the Chrome Web Store developer dashboard. The privacy policy itself is [PRIVACY_POLICY.md](./PRIVACY_POLICY.md).
+This file describes what the extension does, in the shape of the Chrome Web Store developer form: its purpose, why each permission is needed, and what data it handles. It is a description of the implementation, not a copy of what is declared in the store dashboard; the data-usage disclosure shown on the store listing is broader than what is written here (it lists user activity and website content), and where the two differ, this file and the privacy policy describe what the extension actually does. The privacy policy itself is [PRIVACY_POLICY.md](./PRIVACY_POLICY.md).
 
 To facilitate the compliance of your extension with the Chrome Web Store Developer Program Policies, you are required to provide the information listed below. The information provided in this form will be shared with the Chrome Web Store team. Please ensure that the information provided is accurate, as it will improve the review time of your extension and decrease the risk of this version being rejected.
 
@@ -42,7 +42,7 @@ This extension executes all code locally and does not use any remote code. All f
 
 The content of this form will be displayed publicly on the item detail page. By publishing your item, you are certifying that these disclosures reflect the most up-to-date content of your privacy policy.
 
-### What user data do you plan to collect from users now or in the future? (See FAQ for more information)
+### What user data does the extension collect? (none)
 
 [] Personally identifiable information
 For example: name, address, email address, age, or identification number
