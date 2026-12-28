@@ -80,6 +80,7 @@ function initVideoRecorder() {
     mediaRecorder: null,
     recordedChunks: [],
     isRecording: false,
+    stopRequested: false,
     recordingStartTime: null,
     recordingTimer: null,
   };
@@ -108,6 +109,7 @@ function initVideoRecorder() {
 
       state.recordedChunks = [];
       const stream = videoElement.captureStream();
+      if (stream.getVideoTracks().length === 0) throw new Error(t.error.noVideo);
       state.mediaRecorder = new MediaRecorder(stream, {
         mimeType: 'video/webm;codecs=vp9',
       });
@@ -119,15 +121,18 @@ function initVideoRecorder() {
       };
 
       state.mediaRecorder.onstop = () => {
-        if (state.recordingTimer !== null) {
-          clearInterval(state.recordingTimer);
+        resetRecordingUi();
+        const saved = downloadRecording();
+        if (!state.stopRequested) {
+          showNotification(saved ? t.interruptedSaved : t.interrupted, 'error');
+        } else if (saved) {
+          showNotification(t.download, 'success');
         }
-        state.recordingStartTime = null;
-        downloadRecording();
       };
 
       state.mediaRecorder.start(100);
       state.isRecording = true;
+      state.stopRequested = false;
       state.recordingStartTime = Date.now();
       state.recordingTimer = window.setInterval(() => {
         if (state.recordingStartTime !== null) {
@@ -147,20 +152,25 @@ function initVideoRecorder() {
   // Stop recording
   function stopRecording() {
     if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+      state.stopRequested = true;
       state.mediaRecorder.stop();
-      state.isRecording = false;
-      updateRecordingIcon(recordButton, false);
-      indicator.style.display = 'none';
-      if (state.recordingTimer !== null) {
-        clearInterval(state.recordingTimer);
-        state.recordingTimer = null;
-      }
+    }
+  }
+
+  function resetRecordingUi() {
+    state.isRecording = false;
+    state.recordingStartTime = null;
+    updateRecordingIcon(recordButton, false);
+    indicator.style.display = 'none';
+    if (state.recordingTimer !== null) {
+      clearInterval(state.recordingTimer);
+      state.recordingTimer = null;
     }
   }
 
   // Download recording
-  function downloadRecording() {
-    if (state.recordedChunks.length === 0) return;
+  function downloadRecording(): boolean {
+    if (state.recordedChunks.length === 0) return false;
 
     const blob = new Blob(state.recordedChunks, {
       type: 'video/webm',
@@ -171,8 +181,7 @@ function initVideoRecorder() {
     a.download = `recorded-video-${new Date().toISOString()}.webm`;
     a.click();
     URL.revokeObjectURL(url);
-
-    showNotification(t.download, 'success');
+    return true;
   }
 
   // Take snapshot
