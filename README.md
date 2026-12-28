@@ -38,7 +38,7 @@ Requires Chrome with VP9 recording support and a NanoKVM.
 | Button | What it does |
 |---|---|
 | Camera | Saves the current screen as `snapshot-<timestamp>.png`. |
-| Video camera | Starts recording. Press again to stop and save `recorded-video-<timestamp>.webm`. A recording indicator with the elapsed time is shown while it runs. |
+| Video camera | Starts recording. Press again to stop and save `recorded-video-<timestamp>.webm`. A recording indicator with the elapsed time is shown while it runs. If the video is interrupted (for example when NanoKVM reconnects), the recording stops and what was recorded up to that point is saved. |
 
 On any page that is not a NanoKVM console the extension shows nothing and does not read the page. It keeps watching for the NanoKVM screen for up to 1 minute after the page loads, then stops. On a NanoKVM page it keeps watching until the screen appears, so the buttons also show up after a slow login.
 
